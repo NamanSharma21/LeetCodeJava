@@ -74,6 +74,19 @@ public class WordSearch {
      * 
      */
     // @formatter:on
+
+    // @formatter:off
+    /**
+     * 
+     * | Approach                                | Time                              | Space       | Code Complexity                                   | Recommended?                                                                                                                     |
+     * |-----------------------------------------|-----------------------------------|-------------|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+     * | 1 - Brute-Force DFS + visited matrix    | O(m*n*3^L)                        | O(m*n + L)  | Low - the most explicit and readable version      | ✅ Acceptable - use ONLY when the board must not be mutated (read-only or shared across threads); strictly dominated otherwise    |
+     * 
+     * @param board
+     * @param word
+     * @return
+     */
+    // @formatter:on
     public boolean existBruteForceDFS(char[][] board, String word) {
         int rows = board.length;
         int cols = board[0].length;
@@ -105,6 +118,18 @@ public class WordSearch {
 
     private static final char SENTINEL = '#';
 
+    // @formatter:off
+    /**
+     * 
+     * | Approach                                | Time                              | Space       | Code Complexity                                   | Recommended?                                                                                                                     |
+     * |-----------------------------------------|-----------------------------------|-------------|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+     * | 2 - DFS + In-Place Marking              | O(m*n*3^L)                        | O(L)        | Low - the same code minus one array               | ✅✅ BEST ON BOTH TIME AND SPACE - the standard interview answer; identical speed to #1 with no auxiliary grid                    |
+     * 
+     * @param board
+     * @param word
+     * @return
+     */
+    // @formatter:on
     public boolean existDFSInPlaceMarking(char[][] board, String word) {
         int rows = board.length;
         int cols = board[0].length;
@@ -136,6 +161,18 @@ public class WordSearch {
 
     private static final int ALPHABET = 128;
 
+    // @formatter:off
+    /**
+     * 
+     * | Approach                                | Time                              | Space       | Code Complexity                                   | Recommended?                                                                                                                     |
+     * |-----------------------------------------|-----------------------------------|-------------|---------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+     * | 3 - DFS + Frequency Pruning & Reversal  | O(m*n + L) best, O(m*n*3^L) worst | O(L)        | Medium - two counting arrays + a symmetry argument| ✅ Acceptable - a strong average-case optimization to MENTION, but the worst case is unchanged; don't lead with it                |
+     * 
+     * @param board
+     * @param word
+     * @return
+     */
+    // @formatter:on
     public boolean existDFSFrequencyPruningWordReversal(char[][] board, String word) {
         int[] boardCount = new int[ALPHABET];
         for (char[] rowArray : board) {
