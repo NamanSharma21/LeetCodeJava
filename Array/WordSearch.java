@@ -11,9 +11,11 @@ public class WordSearch {
         System.out.println("WordSearch : " + wordSearch.existBruteForceDFS(board, "ABCCED"));
         System.out.println("WordSearch : " + wordSearch.existBruteForceDFS(board, "SEE"));
         System.out.println("WordSearch : " + wordSearch.existBruteForceDFS(board, "ABCB"));
+        System.out.println("--------------------");
         System.out.println("WordSearch : " + wordSearch.existDFSInPlaceMarking(board, "ABCCED"));
         System.out.println("WordSearch : " + wordSearch.existDFSInPlaceMarking(board, "SEE"));
         System.out.println("WordSearch : " + wordSearch.existDFSInPlaceMarking(board, "ABCB"));
+        System.out.println("--------------------");
         System.out.println("WordSearch : " + wordSearch.existDFSFrequencyPruningWordReversal(board, "ABCCED"));
         System.out.println("WordSearch : " + wordSearch.existDFSFrequencyPruningWordReversal(board, "SEE"));
         System.out.println("WordSearch : " + wordSearch.existDFSFrequencyPruningWordReversal(board, "ABCB"));
